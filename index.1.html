@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phiếu học tập tương tác - Bảo vệ môi trường ở châu Âu</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+        :root {
+            /* 3 Màu chủ đạo theo yêu cầu */
+            --primary-blue: #1A365D; /* Xanh đậm - Chủ đạo */
+            --accent-yellow: #F9A826; /* Vàng - Điểm nhấn, biểu tượng */
+            --accent-pink: #D81B60; /* Hồng đậm - Điểm nhấn quan trọng */
+            
+            --bg-color: #F0F4F8;
+            --white: #FFFFFF;
+            --text-main: #333333;
+            --gray-light: #E2E8F0;
+            --gray-text: #718096;
+            
+            /* Màu phản hồi */
+            --correct-bg: #e6ffed;
+            --correct-border: #34d058;
+            --correct-text: #22863a;
+            --incorrect-bg: #ffeef0;
+            --incorrect-border: #d73a49;
+            --incorrect-text: #cb2431;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px 10px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* HEADER */
+        .header {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            border-bottom: 5px solid var(--accent-yellow);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .header h1 span {
+            color: var(--accent-yellow);
+        }
+
+        .header h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .student-info {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: rgba(255,255,255,0.1);
+            padding: 5px 15px;
+            border-radius: 8px;
+        }
+
+        .input-group label {
+            font-weight: 600;
+            margin-right: 10px;
+        }
+
+        .input-group input {
+            border: none;
+            background: transparent;
+            color: var(--white);
+            font-size: 16px;
+            font-family: inherit;
+            border-bottom: 2px dashed var(--accent-yellow);
+            outline: none;
+            width: 200px;
+            text-align: center;
+        }
+
+        .input-group input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .class-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--accent-pink);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: none;
+        }
+
+        /* SECTION STYLES */
+        .section {
+            padding: 30px;
+            border-bottom: 2px dashed var(--gray-light);
+            transition: all 0.3s ease;
+        }
+
+        .section-title {
+            color: var(--primary-blue);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title .icon {
+            color: var(--accent-yellow);
+            font-size: 26px;
+        }
+
+        .section-points {
+            color: var(--accent-pink);
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 15px;
+        }
+
+        .instruction {
+            font-style: italic;
+            color: var(--gray-text);
+            margin-bottom: 20px;
+            background: #fff9e6;
+            border-left: 4px solid var(--accent-yellow);
+            padding: 10px 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        /* KHUNG CÂU HỎI & ĐÁP ÁN */
+        .question-block {
+            background: var(--white);
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: all 0.3s;
+        }
+
+        .question-block:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-weight: 700;
+            font-size: 17px;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        /* DRAG AND DROP (PART 1) */
+        .drag-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: #f8fafc;
+            border-radius: 12px;
+            border: 2px dashed var(--primary-blue);
+            min-height: 80px;
+        }
+
+        .drag-item {
+            background: var(--white);
+            border: 2px solid var(--primary-blue);
+            color: var(--primary-blue);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: grab;
+            font-weight: 600;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            user-select: none;
+            transition: transform 0.2s;
+        }
+        
+        .drag-item.selected {
+            background: var(--accent-yellow);
+            color: var(--primary-blue);
+            border-color: var(--accent-yellow);
+            transform: scale(1.05);
+        }
+
+        .drop-zones {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .drop-zone-wrapper {
+            background: var(--white);
+            border: 2px solid var(--gray-light);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .drop-zone-header {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 10px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .drop-zone {
+            min-height: 120px;
+            padding: 15px;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: background 0.3s;
+        }
+
+        .drop-zone.drag-over {
+            background: #e2e8f0;
+        }
+
+        /* MATCHING (PART 2) */
+        .match-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid var(--gray-light);
+            margin-bottom: 10px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .match-a {
+            font-weight: 600;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .match-b select {
+            padding: 10px;
+            border-radius: 8px;
+            border: 2px solid var(--primary-blue);
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            cursor: pointer;
+            width: 100%;
+            max-width: 350px;
+            background-color: var(--white);
+        }
+
+        /* MULTIPLE CHOICE (PART 3) */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover {
+            border-color: var(--primary-blue);
+            background: #f8fafc;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+            accent-color: var(--primary-blue);
+        }
+
+        /* TRUE/FALSE (PART 4) */
+        .tf-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tf-btn {
+            flex: 1;
+            text-align: center;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--gray-text);
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tf-btn input {
+            display: none;
+        }
+
+        .tf-btn.selected {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        /* APPLIED SITUATION (PART 5) */
+        .situation-box {
+            background: #fff3cd;
+            border-left: 5px solid var(--accent-yellow);
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+            font-weight: 600;
+            color: #856404;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            margin-bottom: 8px;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .checkbox-option:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.3);
+            accent-color: var(--primary-blue);
+        }
+
+        .textarea-box {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .textarea-box textarea {
+            width: 100%;
+            height: 100px;
+            padding: 12px;
+            border: 2px solid var(--gray-light);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 15px;
+            resize: vertical;
+            outline: none;
+        }
+        
+        .textarea-box textarea:focus {
+            border-color: var(--primary-blue);
+        }
+
+        /* BUTTONS */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            background: var(--white);
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: 800;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #4caf50, #2e7d32);
+        }
+
+        .btn-reset {
+            background: linear-gradient(135deg, var(--accent-pink), #ad1457);
+        }
+
+        /* RESULTS MODAL / DISPLAY */
+        #result-display {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            margin: 0 30px 30px 30px;
+            background: var(--white);
+            border-radius: 16px;
+            border: 3px solid var(--accent-yellow);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .result-title {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .result-score {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--accent-pink);
+            margin-bottom: 10px;
+        }
+
+        .result-stats {
+            font-size: 18px;
+            color: var(--gray-text);
+            margin-bottom: 15px;
+        }
+
+        .result-message {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-yellow);
+            background: #fff9e6;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 30px;
+        }
+
+        /* FEEDBACK CLASSES */
+        .is-correct {
+            background-color: var(--correct-bg) !important;
+            border-color: var(--correct-border) !important;
+        }
+        
+        .is-incorrect {
+            background-color: var(--incorrect-bg) !important;
+            border-color: var(--incorrect-border) !important;
+        }
+
+        .feedback-text {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-correct {
+            color: var(--correct-text);
+            background: #e6ffed;
+            border: 1px solid var(--correct-border);
+        }
+
+        .feedback-incorrect {
+            color: var(--incorrect-text);
+            background: #ffeef0;
+            border: 1px solid var(--incorrect-border);
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.6);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+        }
+        
+        .modal-content h3 { color: var(--primary-blue); margin-bottom: 20px;}
+        .modal-btns { display: flex; gap: 15px; justify-content: center; margin-top: 20px;}
+        .modal-btns button {
+            padding: 10px 20px; font-weight: bold; border-radius: 8px; border: none; cursor: pointer;
+        }
+        .btn-confirm { background: var(--accent-pink); color: white; }
+        .btn-cancel { background: var(--gray-light); color: var(--text-main); }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .class-badge { display: block; }
+            .input-group.desktop-class { display: none; }
+            .section { padding: 20px 15px; }
+            .options-grid { grid-template-columns: 1fr; }
+            .match-row { flex-direction: column; align-items: flex-start; }
+            .match-b select { max-width: 100%; }
+        }
+        
+        @media (min-width: 769px) {
+            .class-badge { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- THÔNG TIN PHIẾU -->
+    <div class="header">
+        <div class="class-badge" id="mobile-class-display">LỚP: _____</div>
+        <h1><span class="icon">🌍</span> PHIẾU HỌC TẬP TƯƠNG TÁC</h1>
+        <h2>BẢO VỆ MÔI TRƯỜNG Ở CHÂU ÂU</h2>
+        <div class="student-info">
+            <div class="input-group">
+                <label>Học sinh/Nhóm:</label>
+                <input type="text" id="student-name" placeholder="Nhập tên...">
+            </div>
+            <div class="input-group desktop-class">
+                <label>Lớp:</label>
+                <input type="text" id="student-class" placeholder="Nhập lớp..." oninput="document.getElementById('mobile-class-display').innerText = 'LỚP: ' + (this.value || '_____')">
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN 1: KÉO THẢ -->
+    <div class="section" id="part1">
+        <div class="section-title"><span class="icon">🔎</span> NHIỆM VỤ 1 – TÌM ĐÚNG VẤN ĐỀ</div>
+        <div class="section-points">3,0 điểm (Mỗi đáp án đúng 0,5 điểm)</div>
+        <div class="instruction">"Kéo các biện pháp ở phía dưới vào đúng vấn đề môi trường." (Gợi ý: Nhấp vào thẻ chữ, sau đó nhấp vào ô trống để di chuyển).</div>
+        
+        <div class="drag-pool" id="drag-pool">
+            <div class="drag-item" id="item-A" data-id="A" draggable="true">A. Tăng cường sử dụng năng lượng tái tạo.</div>
+            <div class="drag-item" id="item-B" data-id="B" draggable="true">B. Xử lí nước thải trước khi xả ra môi trường.</div>
+            <div class="drag-item" id="item-C" data-id="C" draggable="true">C. Kiểm soát khí thải từ giao thông và công nghiệp.</div>
+            <div class="drag-item" id="item-D" data-id="D" draggable="true">D. Trồng và bảo vệ rừng.</div>
+            <div class="drag-item" id="item-E" data-id="E" draggable="true">E. Tăng cường giao thông công cộng.</div>
+            <div class="drag-item" id="item-F" data-id="F" draggable="true">F. Hạn chế sử dụng các nguồn năng lượng hóa thạch.</div>
+        </div>
+
+        <div class="drop-zones">
+            <div class="drop-zone-wrapper question-block" data-q="p1">
+                <div class="drop-zone-header">1. Ô nhiễm không khí</div>
+                <div class="drop-zone" id="zone-air" data-expected="C,E"></div>
+            </div>
+            <div class="drop-zone-wrapper question-block" data-q="p1">
+                <div class="drop-zone-header">2. Ô nhiễm nguồn nước</div>
+                <div class="drop-zone" id="zone-water" data-expected="B"></div>
+            </div>
+            <div class="drop-zone-wrapper question-block" data-q="p1">
+                <div class="drop-zone-header">3. Biến đổi khí hậu</div>
+                <div class="drop-zone" id="zone-climate" data-expected="A,D,F"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN 2: NỐI / GHÉP CẶP -->
+    <div class="section" id="part2">
+        <div class="section-title"><span class="icon">🔗</span> NHIỆM VỤ 2 – GHÉP ĐÚNG CẶP</div>
+        <div class="section-points">2,0 điểm (Mỗi cặp đúng 0,5 điểm)</div>
+        <div class="instruction">"Nối mỗi vấn đề môi trường ở cột A với biểu hiện phù hợp ở cột B."</div>
+
+        <div class="question-block" data-q="p2-1">
+            <div class="match-row">
+                <div class="match-a">1. Ô nhiễm không khí</div>
+                <div class="match-b">
+                    <select id="match-1">
+                        <option value="">-- Chọn biểu hiện phù hợp --</option>
+                        <option value="A">A. Nguồn nước bị nhiễm bẩn</option>
+                        <option value="B">B. Nhiệt độ Trái Đất có xu hướng tăng</option>
+                        <option value="C">C. Chất lượng không khí suy giảm</option>
+                        <option value="D">D. Nhiều loài sinh vật bị suy giảm số lượng</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" data-q="p2-2">
+            <div class="match-row">
+                <div class="match-a">2. Ô nhiễm nước</div>
+                <div class="match-b">
+                    <select id="match-2">
+                        <option value="">-- Chọn biểu hiện phù hợp --</option>
+                        <option value="A">A. Nguồn nước bị nhiễm bẩn</option>
+                        <option value="B">B. Nhiệt độ Trái Đất có xu hướng tăng</option>
+                        <option value="C">C. Chất lượng không khí suy giảm</option>
+                        <option value="D">D. Nhiều loài sinh vật bị suy giảm số lượng</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" data-q="p2-3">
+            <div class="match-row">
+                <div class="match-a">3. Biến đổi khí hậu</div>
+                <div class="match-b">
+                    <select id="match-3">
+                        <option value="">-- Chọn biểu hiện phù hợp --</option>
+                        <option value="A">A. Nguồn nước bị nhiễm bẩn</option>
+                        <option value="B">B. Nhiệt độ Trái Đất có xu hướng tăng</option>
+                        <option value="C">C. Chất lượng không khí suy giảm</option>
+                        <option value="D">D. Nhiều loài sinh vật bị suy giảm số lượng</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        <div class="question-block" data-q="p2-4">
+            <div class="match-row">
+                <div class="match-a">4. Suy giảm đa dạng sinh học</div>
+                <div class="match-b">
+                    <select id="match-4">
+                        <option value="">-- Chọn biểu hiện phù hợp --</option>
+                        <option value="A">A. Nguồn nước bị nhiễm bẩn</option>
+                        <option value="B">B. Nhiệt độ Trái Đất có xu hướng tăng</option>
+                        <option value="C">C. Chất lượng không khí suy giảm</option>
+                        <option value="D">D. Nhiều loài sinh vật bị suy giảm số lượng</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN 3: TRẮC NGHIỆM -->
+    <div class="section" id="part3">
+        <div class="section-title"><span class="icon">🧠</span> NHIỆM VỤ 3 – EM HIỂU ĐẾN ĐÂU?</div>
+        <div class="section-points">2,0 điểm (Mỗi câu đúng 0,5 điểm)</div>
+        
+        <div class="question-block" id="q3-1">
+            <div class="question-text">Câu 1: Một trong những vấn đề môi trường đáng quan tâm ở châu Âu là:</div>
+            <div class="options-grid">
+                <label class="radio-option"><input type="radio" name="p3q1" value="A"> A. Ô nhiễm không khí.</label>
+                <label class="radio-option"><input type="radio" name="p3q1" value="B"> B. Thiếu đất sản xuất hoàn toàn.</label>
+                <label class="radio-option"><input type="radio" name="p3q1" value="C"> C. Thiếu nguồn nước ở toàn bộ châu lục.</label>
+                <label class="radio-option"><input type="radio" name="p3q1" value="D"> D. Không có hệ sinh thái rừng.</label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q3-2">
+            <div class="question-text">Câu 2: Biện pháp nào góp phần giảm ô nhiễm không khí?</div>
+            <div class="options-grid">
+                <label class="radio-option"><input type="radio" name="p3q2" value="A"> A. Tăng sử dụng than đá.</label>
+                <label class="radio-option"><input type="radio" name="p3q2" value="B"> B. Tăng phương tiện giao thông cá nhân.</label>
+                <label class="radio-option"><input type="radio" name="p3q2" value="C"> C. Phát triển giao thông công cộng.</label>
+                <label class="radio-option"><input type="radio" name="p3q2" value="D"> D. Tăng khai thác nhiên liệu hóa thạch.</label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q3-3">
+            <div class="question-text">Câu 3: Việc phát triển năng lượng tái tạo có ý nghĩa chủ yếu là:</div>
+            <div class="options-grid">
+                <label class="radio-option"><input type="radio" name="p3q3" value="A"> A. Làm tăng lượng khí thải.</label>
+                <label class="radio-option"><input type="radio" name="p3q3" value="B"> B. Giảm sự phụ thuộc vào nhiên liệu hóa thạch.</label>
+                <label class="radio-option"><input type="radio" name="p3q3" value="C"> C. Tăng ô nhiễm nguồn nước.</label>
+                <label class="radio-option"><input type="radio" name="p3q3" value="D"> D. Làm suy giảm đa dạng sinh học.</label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q3-4">
+            <div class="question-text">Câu 4: Biện pháp nào sau đây góp phần bảo vệ đa dạng sinh học?</div>
+            <div class="options-grid">
+                <label class="radio-option"><input type="radio" name="p3q4" value="A"> A. Tăng khai thác rừng tự nhiên.</label>
+                <label class="radio-option"><input type="radio" name="p3q4" value="B"> B. Mở rộng săn bắt động vật hoang dã.</label>
+                <label class="radio-option"><input type="radio" name="p3q4" value="C"> C. Bảo vệ các hệ sinh thái và các loài sinh vật.</label>
+                <label class="radio-option"><input type="radio" name="p3q4" value="D"> D. Thu hẹp diện tích rừng.</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN 4: ĐÚNG - SAI -->
+    <div class="section" id="part4">
+        <div class="section-title"><span class="icon">⚡</span> NHIỆM VỤ 4 – ĐÚNG HAY SAI?</div>
+        <div class="section-points">2,0 điểm (Mỗi câu đúng 0,5 điểm)</div>
+
+        <div class="question-block" id="q4-1">
+            <div class="question-text">Câu 1: Châu Âu đã thực hiện nhiều biện pháp nhằm hạn chế ô nhiễm môi trường.</div>
+            <div class="tf-buttons">
+                <label class="tf-btn" onclick="selectTF(this, 'p4q1')"><input type="radio" name="p4q1" value="ĐÚNG"> ☑ ĐÚNG</label>
+                <label class="tf-btn" onclick="selectTF(this, 'p4q1')"><input type="radio" name="p4q1" value="SAI"> ☐ SAI</label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q4-2">
+            <div class="question-text">Câu 2: Phát triển mạnh việc sử dụng nhiên liệu hóa thạch là giải pháp quan trọng để bảo vệ môi trường.</div>
+            <div class="tf-buttons">
+                <label class="tf-btn" onclick="selectTF(this, 'p4q2')"><input type="radio" name="p4q2" value="ĐÚNG"> ☑ ĐÚNG</label>
+                <label class="tf-btn" onclick="selectTF(this, 'p4q2')"><input type="radio" name="p4q2" value="SAI"> ☐ SAI</label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q4-3">
+            <div class="question-text">Câu 3: Tăng cường sử dụng năng lượng tái tạo góp phần giảm phát thải khí nhà kính.</div>
+            <div class="tf-buttons">
+                <label class="tf-btn" onclick="selectTF(this, 'p4q3')"><input type="radio" name="p4q3" value="ĐÚNG"> ☑ ĐÚNG</label>
+                <label class="tf-btn" onclick="selectTF(this, 'p4q3')"><input type="radio" name="p4q3" value="SAI"> ☐ SAI</label>
+            </div>
+        </div>
+
+        <div class="question-block" id="q4-4">
+            <div class="question-text">Câu 4: Bảo vệ đa dạng sinh học không liên quan đến việc bảo vệ các hệ sinh thái tự nhiên.</div>
+            <div class="tf-buttons">
+                <label class="tf-btn" onclick="selectTF(this, 'p4q4')"><input type="radio" name="p4q4" value="ĐÚNG"> ☑ ĐÚNG</label>
+                <label class="tf-btn" onclick="selectTF(this, 'p4q4')"><input type="radio" name="p4q4" value="SAI"> ☐ SAI</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- PHẦN 5: TÌNH HUỐNG -->
+    <div class="section" id="part5">
+        <div class="section-title"><span class="icon">🌱</span> NHIỆM VỤ 5 – EM LÀ ĐẠI SỨ MÔI TRƯỜNG</div>
+        <div class="section-points">1,0 điểm (0,5đ lựa chọn đúng, 0,5đ giải thích hợp lí)</div>
+        
+        <div class="question-block" id="q5-box">
+            <div class="situation-box">
+                "Một thành phố ở châu Âu có lượng phương tiện giao thông cá nhân ngày càng tăng. Khí thải từ phương tiện giao thông khiến chất lượng không khí suy giảm. Nếu là người đề xuất giải pháp cho thành phố, em sẽ lựa chọn 2 giải pháp nào?"
+            </div>
+            
+            <div class="options-grid" style="margin-bottom: 20px;">
+                <label class="checkbox-option"><input type="checkbox" id="p5-A" value="A"> A. Phát triển hệ thống giao thông công cộng.</label>
+                <label class="checkbox-option"><input type="checkbox" id="p5-B" value="B"> B. Khuyến khích người dân sử dụng xe đạp.</label>
+                <label class="checkbox-option"><input type="checkbox" id="p5-C" value="C"> C. Tăng số lượng ô tô cá nhân.</label>
+                <label class="checkbox-option"><input type="checkbox" id="p5-D" value="D"> D. Tăng sử dụng nhiên liệu hóa thạch.</label>
+            </div>
+
+            <div class="question-text" style="font-size: 15px;">Giải thích ngắn gọn lựa chọn của em:</div>
+            <div class="textarea-box">
+                <textarea id="p5-explain" placeholder="Nhập câu trả lời của em vào đây (ít nhất 10 ký tự)..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <!-- HIỂN THỊ KẾT QUẢ -->
+    <div id="result-display">
+        <div class="result-title">🎯 KẾT QUẢ CỦA EM</div>
+        <div class="result-score" id="final-score">0/10</div>
+        <div class="result-stats" id="final-stats">Số câu đúng: 0/20</div>
+        <div class="result-message" id="final-message">Đang chờ chấm...</div>
+    </div>
+
+    <!-- NÚT CHỨC NĂNG -->
+    <div class="action-buttons">
+        <button class="btn btn-submit" id="btn-submit" onclick="gradeTest()">🟢 CHẤM ĐIỂM</button>
+        <button class="btn btn-reset" id="btn-reset" onclick="confirmReset()">🔄 LÀM LẠI</button>
+    </div>
+
+</div>
+
+<!-- Modal Xác nhận Làm lại -->
+<div class="modal-overlay" id="confirm-modal">
+    <div class="modal-content">
+        <h3>Xác nhận</h3>
+        <p>Em có chắc muốn làm lại toàn bộ phiếu không? Mọi kết quả hiện tại sẽ bị xóa.</p>
+        <div class="modal-btns">
+            <button class="btn-confirm" onclick="resetTest()">Có, làm lại</button>
+            <button class="btn-cancel" onclick="document.getElementById('confirm-modal').style.display='none'">Hủy</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let isGraded = false;
+    let selectedDragItem = null;
+
+    /* ----- LOGIC KÉO THẢ (Hỗ trợ cả kéo thả chuột & Click để tương thích Mobile) ----- */
+    const dragItems = document.querySelectorAll('.drag-item');
+    const dropZones = document.querySelectorAll('.drop-zone');
+    const dragPool = document.getElementById('drag-pool');
+
+    // Sự kiện kéo thả truyền thống (PC)
+    dragItems.forEach(item => {
+        item.addEventListener('dragstart', (e) => {
+            if(isGraded) { e.preventDefault(); return; }
+            e.dataTransfer.setData('text/plain', e.target.id);
+            setTimeout(() => e.target.style.opacity = '0.5', 0);
+        });
+        item.addEventListener('dragend', (e) => {
+            e.target.style.opacity = '1';
+        });
+
+        // Hỗ trợ click để chọn (Mobile-friendly)
+        item.addEventListener('click', (e) => {
+            if(isGraded) return;
+            if(selectedDragItem === item) {
+                // Bỏ chọn
+                item.classList.remove('selected');
+                selectedDragItem = null;
+            } else {
+                // Bỏ chọn item cũ, chọn item mới
+                if(selectedDragItem) selectedDragItem.classList.remove('selected');
+                item.classList.add('selected');
+                selectedDragItem = item;
+            }
+            e.stopPropagation();
+        });
+    });
+
+    dropZones.forEach(zone => {
+        zone.addEventListener('dragover', (e) => {
+            if(isGraded) return;
+            e.preventDefault();
+            zone.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', () => {
+            zone.classList.remove('drag-over');
+        });
+        zone.addEventListener('drop', (e) => {
+            if(isGraded) return;
+            e.preventDefault();
+            zone.classList.remove('drag-over');
+            const id = e.dataTransfer.getData('text');
+            const element = document.getElementById(id);
+            if(element) {
+                zone.appendChild(element);
+                if(selectedDragItem) { selectedDragItem.classList.remove('selected'); selectedDragItem = null; }
+            }
+        });
+
+        // Click để thả (Mobile-friendly)
+        zone.addEventListener('click', () => {
+            if(isGraded) return;
+            if(selectedDragItem) {
+                zone.appendChild(selectedDragItem);
+                selectedDragItem.classList.remove('selected');
+                selectedDragItem = null;
+            }
+        });
+    });
+
+    // Bấm vào kho kéo thả để đưa item về (Mobile-friendly)
+    dragPool.addEventListener('click', () => {
+        if(isGraded) return;
+        if(selectedDragItem) {
+            dragPool.appendChild(selectedDragItem);
+            selectedDragItem.classList.remove('selected');
+            selectedDragItem = null;
+        }
+    });
+    
+    dragPool.addEventListener('dragover', e => { e.preventDefault(); });
+    dragPool.addEventListener('drop', e => {
+        if(isGraded) return;
+        const id = e.dataTransfer.getData('text');
+        const element = document.getElementById(id);
+        if(element) dragPool.appendChild(element);
+    });
+
+    /* ----- LOGIC GIAO DIỆN NÚT ĐÚNG/SAI ----- */
+    function selectTF(labelElement, name) {
+        if(isGraded) return;
+        const buttons = document.querySelectorAll(`input[name="${name}"]`);
+        buttons.forEach(btn => btn.parentElement.classList.remove('selected'));
+        labelElement.classList.add('selected');
+        labelElement.querySelector('input').checked = true;
+    }
+
+
+    /* ----- LOGIC CHẤM ĐIỂM ----- */
+    function formatScore(num) {
+        return num.toString().replace('.', ',');
+    }
+
+    function addFeedback(element, isCorrect, correctText = "") {
+        element.classList.add(isCorrect ? 'is-correct' : 'is-incorrect');
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.className = `feedback-text ${isCorrect ? 'feedback-correct' : 'feedback-incorrect'}`;
+        
+        if (isCorrect) {
+            feedbackDiv.innerHTML = `<span>✅</span> Chính xác!`;
+        } else {
+            feedbackDiv.innerHTML = `<div><span>❌</span> Chưa chính xác.</div>
+                                     <div style="margin-top:5px; font-size:15px; font-weight:normal;"><b>Đáp án đúng:</b> ${correctText}</div>`;
+        }
+        element.appendChild(feedbackDiv);
+    }
+
+    function gradeTest() {
+        if (isGraded) return;
+        isGraded = true;
+        let totalScore = 0;
+        let correctQuestions = 0;
+        const totalQuestions = 18; // 6(Kéo) + 4(Nối) + 4(TN) + 4(Đ/S). Phần 5 tính riêng theo điều kiện đặc biệt.
+
+        // Disable inputs
+        document.querySelectorAll('input, select, textarea').forEach(el => el.disabled = true);
+        document.querySelectorAll('.drag-item').forEach(el => el.draggable = false);
+
+        /* CHẤM PHẦN 1 (3.0 đ - 6 item kéo thả, 0.5đ/item) */
+        const p1Answers = {
+            'A': 'zone-climate', 'D': 'zone-climate', 'F': 'zone-climate',
+            'B': 'zone-water',
+            'C': 'zone-air', 'E': 'zone-air'
+        };
+        const p1TextMap = {
+            'A': 'Biến đổi khí hậu', 'B': 'Ô nhiễm nguồn nước', 'C': 'Ô nhiễm không khí',
+            'D': 'Biến đổi khí hậu', 'E': 'Ô nhiễm không khí', 'F': 'Biến đổi khí hậu'
+        };
+
+        // Chấm theo từng thẻ kéo thả
+        dragItems.forEach(item => {
+            const letter = item.getAttribute('data-id');
+            const expectedZoneId = p1Answers[letter];
+            const currentZoneId = item.parentElement.id;
+            
+            if (currentZoneId === expectedZoneId) {
+                totalScore += 0.5;
+                correctQuestions++;
+                item.style.backgroundColor = 'var(--correct-bg)';
+                item.style.borderColor = 'var(--correct-border)';
+            } else {
+                item.style.backgroundColor = 'var(--incorrect-bg)';
+                item.style.borderColor = 'var(--incorrect-border)';
+                item.innerHTML += ` <br><span style="color:var(--incorrect-text);font-size:13px;">(Đúng: ${p1TextMap[letter]})</span>`;
+            }
+        });
+
+        /* CHẤM PHẦN 2 (2.0 đ - 4 câu nối, 0.5đ/câu) */
+        const p2Answers = {'match-1': 'C', 'match-2': 'A', 'match-3': 'B', 'match-4': 'D'};
+        const p2Texts = {
+            'C': 'C. Chất lượng không khí suy giảm',
+            'A': 'A. Nguồn nước bị nhiễm bẩn',
+            'B': 'B. Nhiệt độ Trái Đất có xu hướng tăng',
+            'D': 'D. Nhiều loài sinh vật bị suy giảm số lượng'
+        };
+        for (let i = 1; i <= 4; i++) {
+            const selectId = `match-${i}`;
+            const selectEl = document.getElementById(selectId);
+            const block = selectEl.closest('.question-block');
+            if (selectEl.value === p2Answers[selectId]) {
+                totalScore += 0.5;
+                correctQuestions++;
+                addFeedback(block, true);
+            } else {
+                addFeedback(block, false, p2Texts[p2Answers[selectId]]);
+            }
+        }
+
+        /* CHẤM PHẦN 3 (2.0 đ - 4 câu, 0.5đ/câu) */
+        const p3Answers = {'p3q1': 'A', 'p3q2': 'C', 'p3q3': 'B', 'p3q4': 'C'};
+        const p3FullText = {
+            'p3q1': 'A. Ô nhiễm không khí.',
+            'p3q2': 'C. Phát triển giao thông công cộng.',
+            'p3q3': 'B. Giảm sự phụ thuộc vào nhiên liệu hóa thạch.',
+            'p3q4': 'C. Bảo vệ các hệ sinh thái và các loài sinh vật.'
+        };
+        for (let i = 1; i <= 4; i++) {
+            const qName = `p3q${i}`;
+            const block = document.getElementById(`q3-${i}`);
+            const checked = document.querySelector(`input[name="${qName}"]:checked`);
+            if (checked && checked.value === p3Answers[qName]) {
+                totalScore += 0.5;
+                correctQuestions++;
+                addFeedback(block, true);
+            } else {
+                addFeedback(block, false, p3FullText[qName]);
+            }
+        }
+
+        /* CHẤM PHẦN 4 (2.0 đ - 4 câu, 0.5đ/câu) */
+        const p4Answers = {'p4q1': 'ĐÚNG', 'p4q2': 'SAI', 'p4q3': 'ĐÚNG', 'p4q4': 'SAI'};
+        for (let i = 1; i <= 4; i++) {
+            const qName = `p4q${i}`;
+            const block = document.getElementById(`q4-${i}`);
+            const checked = document.querySelector(`input[name="${qName}"]:checked`);
+            if (checked && checked.value === p4Answers[qName]) {
+                totalScore += 0.5;
+                correctQuestions++;
+                addFeedback(block, true);
+            } else {
+                addFeedback(block, false, p4Answers[qName]);
+            }
+        }
+
+        /* CHẤM PHẦN 5 (1.0 đ) */
+        const q5Block = document.getElementById('q5-box');
+        const A_checked = document.getElementById('p5-A').checked;
+        const B_checked = document.getElementById('p5-B').checked;
+        const C_checked = document.getElementById('p5-C').checked;
+        const D_checked = document.getElementById('p5-D').checked;
+        const p5Text = document.getElementById('p5-explain').value.trim();
+        
+        let p5Score = 0;
+        let isP5ChoiceCorrect = false;
+
+        // Điểm lựa chọn
+        if (A_checked && B_checked && !C_checked && !D_checked) {
+            p5Score += 0.5;
+            isP5ChoiceCorrect = true;
+        }
+
+        // Điểm giải thích
+        let isP5TextValid = p5Text.length >= 10;
+        if (isP5TextValid) {
+            p5Score += 0.5;
+        }
+
+        totalScore += p5Score;
+        
+        // Render feedback phần 5 (Gộp chung box)
+        if(p5Score === 1.0) {
+            addFeedback(q5Block, true);
+        } else {
+            let p5Err = "";
+            if(!isP5ChoiceCorrect) p5Err += "Lựa chọn: A và B. <br>";
+            if(!isP5TextValid) p5Err += "Giải thích: Cần viết câu giải thích có ý nghĩa (ít nhất 10 ký tự).";
+            addFeedback(q5Block, false, p5Err);
+        }
+
+        /* HIỂN THỊ KẾT QUẢ TỔNG QUAN */
+        document.getElementById('final-score').innerText = `${formatScore(totalScore)}/10`;
+        
+        // Tổng số ý chấm để ra tỉ lệ "Số câu đúng". P5 chia làm 2 ý (lựa chọn + giải thích) => 18 + 2 = 20
+        let totalItemsCorrect = correctQuestions;
+        if(isP5ChoiceCorrect) totalItemsCorrect++;
+        if(isP5TextValid) totalItemsCorrect++;
+        
+        document.getElementById('final-stats').innerText = `Tỉ lệ hoàn thành: ${totalItemsCorrect}/20`;
+
+        let msg = "";
+        let color = "";
+        if (totalScore >= 9) {
+            msg = "Xuất sắc! 🎉";
+            color = "var(--correct-border)";
+            confettiEffect(); // Hiệu ứng chúc mừng nhẹ
+        } else if (totalScore >= 7) {
+            msg = "Tốt! 👍";
+            color = "#00bcd4";
+        } else if (totalScore >= 5) {
+            msg = "Cần luyện thêm! 💪";
+            color = "var(--accent-yellow)";
+        } else {
+            msg = "Xem lại bài nhé! 📚";
+            color = "var(--incorrect-border)";
+        }
+        
+        const msgEl = document.getElementById('final-message');
+        msgEl.innerText = msg;
+        msgEl.style.backgroundColor = "transparent";
+        msgEl.style.color = color;
+        msgEl.style.border = `2px solid ${color}`;
+
+        document.getElementById('result-display').style.display = 'block';
+        
+        // Cuộn xuống kết quả
+        document.getElementById('result-display').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function confirmReset() {
+        document.getElementById('confirm-modal').style.display = 'flex';
+    }
+
+    function resetTest() {
+        document.getElementById('confirm-modal').style.display = 'none';
+        isGraded = false;
+
+        // Reset Inputs
+        document.querySelectorAll('input[type="text"], textarea').forEach(el => { el.value = ''; el.disabled = false; });
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(el => { el.checked = false; el.disabled = false; });
+        document.querySelectorAll('select').forEach(el => { el.selectedIndex = 0; el.disabled = false; });
+        
+        // Reset Mobile class view
+        document.getElementById('mobile-class-display').innerText = 'LỚP: _____';
+
+        // Xóa feedback, viền màu
+        document.querySelectorAll('.feedback-text').forEach(el => el.remove());
+        document.querySelectorAll('.question-block').forEach(el => {
+            el.classList.remove('is-correct', 'is-incorrect');
+        });
+
+        // Reset Nút Đ/S
+        document.querySelectorAll('.tf-btn').forEach(btn => btn.classList.remove('selected'));
+
+        // Reset Drag & Drop
+        const pool = document.getElementById('drag-pool');
+        const defaultTexts = {
+            'A': 'A. Tăng cường sử dụng năng lượng tái tạo.',
+            'B': 'B. Xử lí nước thải trước khi xả ra môi trường.',
+            'C': 'C. Kiểm soát khí thải từ giao thông và công nghiệp.',
+            'D': 'D. Trồng và bảo vệ rừng.',
+            'E': 'E. Tăng cường giao thông công cộng.',
+            'F': 'F. Hạn chế sử dụng các nguồn năng lượng hóa thạch.'
+        };
+        dragItems.forEach(item => {
+            item.draggable = true;
+            item.style.backgroundColor = '';
+            item.style.borderColor = '';
+            item.classList.remove('selected');
+            item.innerHTML = defaultTexts[item.getAttribute('data-id')]; // Xóa hint text
+            pool.appendChild(item);
+        });
+        selectedDragItem = null;
+
+        // Ẩn bảng kết quả
+        document.getElementById('result-display').style.display = 'none';
+        
+        // Cuộn lên đầu trang
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Hiệu ứng pháo giấy nhẹ nhàng khi >= 9 điểm (Không dùng thư viện ngoài, tự vẽ bằng JS thuần)
+    function confettiEffect() {
+        const colors = ['#F9A826', '#D81B60', '#34d058', '#00bcd4', '#1A365D'];
+        for (let i = 0; i < 40; i++) {
+            let confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-10px';
+            confetti.style.width = Math.random() * 10 + 5 + 'px';
+            confetti.style.height = Math.random() * 10 + 5 + 'px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confetti.style.opacity = Math.random() + 0.5;
+            confetti.style.zIndex = '9999';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+
+            let duration = Math.random() * 3 + 2;
+            confetti.animate([
+                { transform: 'translate3d(0,0,0) rotate(0deg)' },
+                { transform: `translate3d(${Math.random()*100 - 50}px, 100vh, 0) rotate(${Math.random()*360}deg)` }
+            ], {
+                duration: duration * 1000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+
+            setTimeout(() => { confetti.remove(); }, duration * 1000);
+        }
+    }
+</script>
+</body>
+</html>
